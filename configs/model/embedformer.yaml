@@ -1,0 +1,22 @@
+tensor:
+  name: lrtc_tnn
+  params:
+    rho: 1.e-5
+    theta: 0.2
+    epsilon: 1.e-4
+    max_iter: 100
+  exact_output: true
+
+denoiser:
+  name: embedformer
+  params:
+    input_emb_size: 32
+    timestep_emb_size: 64
+    exog_emb_size: 64
+    adaptive_emb_size: 96
+    n_layers: 1
+    n_temporal_heads: 4
+    temporal_ffn_size: 128
+    n_spatial_heads: 4
+    spatial_ffn_size: 128
+    dropout: 0.1

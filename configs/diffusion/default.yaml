@@ -1,0 +1,20 @@
+sampler: ddim
+eta: 1.0
+steps: 100
+noise_schedule: linear
+model_mean_type: start_x
+model_var_type: fixed_small
+dynamic_threshold: False
+clip_denoised: True
+rescale_timesteps: False
+timestep_respacing: ddim20
+immiscible: True
+
+conditioning:
+  name: mmps
+  params:
+    maxiter: 1
+
+sampling:
+  hard_constraint: True
+  fixed_noise: True

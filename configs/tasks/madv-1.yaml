@@ -1,0 +1,38 @@
+data:
+  name: madridspeed
+  root: ./data/madridspeed/
+  range: !!python/tuple [0, 120]
+  scaler:
+    name: minmax
+    hparams:
+      val_range: !!python/tuple [0, 120]
+    mask: False
+  exog:
+    use_ithday: False
+    use_dayofweek: True
+    use_timeofday: True
+
+measurement:
+  operator:
+    name: missing
+  patterns:
+    train:
+      name: random
+      params:
+        p: 0.4
+    test:
+      - name: random
+        params:
+          p: 0.2
+      - name: block
+        params:
+          p: 0.2
+          block_len: 48
+      - name: blackout
+        params:
+          factor: 0.1
+          block_len: 96
+  noiser:
+    name: gaussian
+    sigma: 0.0
+  cache_dir: ./data/madridspeed/masks/

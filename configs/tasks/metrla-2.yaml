@@ -1,0 +1,39 @@
+data:
+  name: metr_la
+  root: ./data/metr_la/
+  range: !!python/tuple [0, 70]
+  scaler:
+    name: minmax
+    hparams:
+      val_range: !!python/tuple [0, 70]
+    mask: False
+  exog:
+    use_ithday: False
+    use_dayofweek: True
+    use_timeofday: True
+
+measurement:
+  operator:
+    name: missing
+  patterns:
+    train:
+      name: random
+      params:
+        p: 0.8
+    test:
+      - name: random
+        params:
+          p: 0.6
+      - name: block
+        params:
+          p: 0.5
+          block_len: 144
+      - name: blackout
+        params:
+          factor: 0.3
+          block_len: 288
+  noiser:
+    name: gaussian
+    sigma: 0.0
+  cache_dir: ./data/metr_la/masks/
+

@@ -1,0 +1,12 @@
+addict==2.4.0
+einops==0.8.0
+h5py==3.12.1
+neptune==1.13.0
+numpy==2.2.1
+pandas==2.2.3
+PyYAML==6.0.2
+scikit-learn==1.6.0
+scipy==1.15.0
+tqdm==4.66.4
+tables
+torch==2.3.1
